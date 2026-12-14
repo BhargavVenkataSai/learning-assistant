@@ -1,0 +1,152 @@
+/* =============================================
+   styles.css — Minimal overrides for Tailwind
+   Only things Tailwind can't express inline:
+   custom animations, markdown prose, brain
+   loader, toast, scrollbar, phase display logic
+   ============================================= */
+
+/* ── Phase visibility ── */
+.phase        { display: none; }
+.phase.active { display: block; animation: fadeUp 0.5s ease forwards; }
+
+/* Course view is a grid, not a block */
+#phase-course.active {
+    display: grid !important;
+    grid-template-columns: 300px 1fr;
+    align-items: start;
+}
+
+@media (max-width: 768px) {
+    #phase-course.active { grid-template-columns: 1fr; }
+    #course-sidebar { position: relative; top: 0; height: auto; }
+}
+
+/* ── Keyframes ── */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%,100% { transform: translate(0,0) scale(1); }
+    33%      { transform: translate(30px,-50px) scale(1.1); }
+    66%      { transform: translate(-20px,20px) scale(0.9); }
+}
+
+/* ── Brain Loader rings ── */
+.brain-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    animation: spin linear infinite;
+}
+.ring-1 {
+    border-top-color: #8b5cf6;
+    animation-duration: 1.2s;
+}
+.ring-2 {
+    inset: 10px;
+    border-right-color: #3b82f6;
+    animation-duration: 2s;
+    animation-direction: reverse;
+}
+.ring-3 {
+    inset: 20px;
+    border-bottom-color: #06b6d4;
+    animation-duration: 1.6s;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── Toast notifications ── */
+.toast {
+    padding: 0.75rem 1.25rem;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #fff;
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    max-width: 320px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    pointer-events: none;
+}
+.toast.show     { opacity: 1; transform: translateX(0); }
+.toast-success  { background: rgba(16, 185, 129, 0.9); }
+.toast-error    { background: rgba(239, 68, 68, 0.9); }
+.toast-info     { background: rgba(99, 102, 241, 0.9); }
+
+/* ── Context menu ── */
+.course-menu {
+    display: none;
+    position: absolute;
+    top: 2.5rem;
+    right: 0.75rem;
+    background: #1e1e2e;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 0.3rem;
+    min-width: 140px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.55);
+    z-index: 200;
+    flex-direction: column;
+    animation: menuPop 0.15s ease;
+}
+.course-menu.open { display: flex; }
+
+@keyframes menuPop {
+    from { opacity: 0; transform: scale(0.95) translateY(-4px); }
+    to   { opacity: 1; transform: scale(1)   translateY(0); }
+}
+
+/* ── Thin scrollbar ── */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
+
+/* ── Markdown prose ── */
+.markdown-body { color: #e2e8f0; line-height: 1.8; font-size: 0.95rem; }
+.markdown-body h1 { font-size: 1.75rem; font-weight: 700; margin: 1.5rem 0 0.75rem; color: #fff; letter-spacing: -0.02em; }
+.markdown-body h2 { font-size: 1.35rem; font-weight: 600; margin: 1.5rem 0 0.5rem; color: #f1f5f9; border-bottom: 1px solid rgba(255,255,255,0.07); padding-bottom: 0.4rem; }
+.markdown-body h3 { font-size: 1.1rem;  font-weight: 600; margin: 1.25rem 0 0.4rem; color: #e2e8f0; }
+.markdown-body p  { margin: 0.75rem 0; }
+.markdown-body ul,
+.markdown-body ol { padding-left: 1.5rem; margin: 0.75rem 0; }
+.markdown-body li { margin: 0.35rem 0; }
+.markdown-body a  { color: #a78bfa; text-decoration: underline; }
+.markdown-body code {
+    background: rgba(139,92,246,0.15);
+    border: 1px solid rgba(139,92,246,0.25);
+    border-radius: 5px;
+    padding: 0.1em 0.4em;
+    font-family: 'Fira Code', 'Cascadia Code', monospace;
+    font-size: 0.85em;
+    color: #c4b5fd;
+}
+.markdown-body pre {
+    background: rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 1.25rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+.markdown-body pre code { background: none; border: none; padding: 0; color: #e2e8f0; font-size: 0.875rem; }
+.markdown-body blockquote {
+    border-left: 3px solid #8b5cf6;
+    margin: 1rem 0;
+    padding: 0.5rem 1rem;
+    background: rgba(139,92,246,0.06);
+    border-radius: 0 8px 8px 0;
+    color: #a1a1aa;
+}
+.markdown-body table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+.markdown-body th { background: rgba(139,92,246,0.15); padding: 0.6rem 1rem; text-align: left; font-weight: 600; border: 1px solid rgba(255,255,255,0.08); }
+.markdown-body td { padding: 0.6rem 1rem; border: 1px solid rgba(255,255,255,0.06); }
+.markdown-body tr:nth-child(even) { background: rgba(255,255,255,0.02); }

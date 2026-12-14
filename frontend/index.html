@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learning Assistant</title>
+    <link rel="icon" type="image/png" href="%BASE_URL%learning-assistant.png?v=2" />
+    <link rel="stylesheet" href="%BASE_URL%study-loader.css" />
+    <meta name="description" content="Build a study plan, read source-backed lessons, and check your understanding." />
+    <!--
+      Resolve the theme synchronously, before first paint, so the page never
+      flashes the wrong theme while React/ThemeContext are still loading.
+      Mirrors the resolution logic in src/context/ThemeContext.jsx exactly.
+    -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('la_theme');
+          var theme = (stored === 'light' || stored === 'dark' || stored === 'system') ? stored : 'system';
+          var isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.classList.add(isDark ? 'dark' : 'light');
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  </head>
+  <body class="font-sans min-h-screen antialiased selection:bg-brand-500 selection:text-white">
+    <div class="launch-loader boot-screen" id="boot-screen">
+      <div class="study-loader study-loader-lg" role="status">
+        <img class="study-loader-mark" src="%BASE_URL%learning-assistant.png?v=2" width="80" height="80" alt="" fetchpriority="high" />
+        <strong class="boot-title">Learning Assistant</strong>
+        <span class="study-loader-track" aria-hidden="true"></span>
+        <span>Opening your study desk…</span>
+      </div>
+    </div>
+    <div id="root" inert></div>
+    <noscript><p class="boot-noscript">Enable JavaScript to open the study desk.</p></noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+*
+!backend/
+!backend/**
+backend/venv/
+backend/.venv/
+backend/**/__pycache__/
+backend/.env
+backend/*.db
+backend/chroma_data/

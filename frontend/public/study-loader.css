@@ -1,0 +1,65 @@
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  min-height: 100%;
+  color: light-dark(#222747, #ebedff);
+}
+.boot-screen[hidden] { display: none; }
+.boot-title {
+  font: 400 clamp(30px, 8vw, 46px)/1.1 "Instrument Serif", Georgia, serif;
+  color: light-dark(#222747, #ebedff);
+}
+.boot-noscript { position: fixed; inset: auto 0 12%; z-index: 101; text-align: center; }
+
+.launch-loader {
+  min-height: max(220px, calc(75svh - var(--topbar, 64px)));
+  display: grid;
+  place-items: center;
+  background: var(--canvas, light-dark(#f6f6ff, #181b30));
+}
+.study-loader {
+  display: grid;
+  justify-items: center;
+  font-family: "DM Sans", system-ui, sans-serif;
+  gap: 10px;
+  padding: 16px;
+  color: var(--muted, light-dark(#565d7d, #bac1e0));
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+.study-loader-mark { display: block; }
+.study-loader-track {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 46px;
+  height: 3px;
+  border-radius: 10px;
+  background: var(--accent-soft, light-dark(#e6e8ff, #353c6b));
+}
+.study-loader-track::after {
+  content: "";
+  display: block;
+  width: 44%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent, light-dark(#4b4eab, #a3affc));
+  transform: translateX(63%);
+}
+.study-loader-sm { padding: 0; gap: 5px; font-size: 12px; }
+.study-loader-sm .study-loader-track { width: 24px; height: 2px; }
+.study-loader-lg .study-loader-track { width: 64px; }
+@media (prefers-reduced-motion: no-preference) {
+  .study-loader-mark { animation: study-loader-float 1.6s ease-in-out infinite; }
+  .study-loader-track::after { animation: study-loader-sweep 1.3s ease-in-out infinite; }
+}
+@keyframes study-loader-float {
+  50% { transform: translateY(-4px); }
+}
+@keyframes study-loader-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(235%); }
+}
+.study-loader .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -1,0 +1,29 @@
+# Django and REST Framework
+# Pinned below the next major version — the codebase is written against and
+# tested on Django 5.1.x; a prior >=5.1,<7.0 range silently resolved to a
+# major version (6.x) this project has not been verified against.
+django>=5.1,<5.2
+djangorestframework>=3.15.0,<3.19.0
+djangorestframework-simplejwt>=5.3.0,<6.0.0
+django-cors-headers>=4.4.0,<5.0.0
+gunicorn>=23.0.0,<24.0.0
+
+# Database
+psycopg2-binary>=2.9.9
+sqlparse>=0.5.0
+
+# Environment and Utilities
+python-dotenv>=1.0.1
+requests>=2.32.0
+pydantic>=2.9.0
+
+# Legacy & Future integrations (preserved for later phases)
+wikipedia>=1.4.0
+arxiv>=2.1.3
+apify-client>=1.6.2
+chromadb>=0.5.0
+beautifulsoup4>=4.12.3
+markdown>=3.7
+
+# AI
+groq>=0.9.0
